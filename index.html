@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5eb">
+  <title>茶运气 · 非定位版</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="menus.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="wordmark">
+        <span class="logo-icon" aria-hidden="true"><i></i></span>
+        <span>茶运气<span class="wordmark-en" lang="en">TEA LOTTERY</span></span>
+      </div>
+      <ol class="progress" aria-label="抽签进度">
+        <li class="current" aria-current="step"><span>1</span>抽品牌</li>
+        <li><span>2</span>抽饮品</li>
+      </ol>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">今天喝<span>什么？</span></h1>
+    </section>
+
+    <section class="game" aria-label="茶运气抽签">
+      <div class="board" id="board" data-view="ready">
+        <div class="board-note"><span class="status-dot" aria-hidden="true"></span><span id="stage">品牌牌堆</span></div>
+        <span class="remaining" id="remaining">剩余 17 张</span>
+        <span class="decoration sparkle one" aria-hidden="true">✦</span>
+        <span class="decoration sparkle two" aria-hidden="true">✧</span>
+        <span class="decoration sparkle three" aria-hidden="true">✧</span>
+        <span class="decoration sparkle four" aria-hidden="true">✦</span>
+        <span class="decoration orbit one" aria-hidden="true"></span>
+        <span class="decoration orbit two" aria-hidden="true"></span>
+
+        <div class="deck" aria-hidden="true">
+          <div class="card-shell slot-1"><div class="card-back tea-green" data-suit="✦"><div class="card-oval"><span class="card-star">✧</span></div></div></div>
+          <div class="card-shell slot-2"><div class="card-back tea-pink" data-suit="✿"><div class="card-oval"><span class="fruit peach"></span></div></div></div>
+          <div class="card-shell slot-5"><div class="card-back tea-orange" data-suit="✦"><div class="card-oval"><span class="card-star">✿</span></div></div></div>
+          <div class="card-shell slot-4"><div class="card-back tea-mint" data-suit="✴"><div class="card-oval"><span class="fruit lime"></span></div></div></div>
+          <div class="card-shell slot-3"><div class="card-back tea-yellow" data-suit="✧"><div class="card-oval"><div class="milk-tea"><i class="straw"></i><i class="cup"></i><i class="lid"></i><span class="cup-sparkle">✦</span></div></div></div></div>
+        </div>
+
+        <div id="reveal" class="reveal" hidden>
+          <div class="reveal-inner">
+            <span class="reveal-star" aria-hidden="true">✦</span>
+            <p id="result-label"></p>
+            <h2 id="result-title" tabindex="-1"></h2>
+            <p id="greeting" hidden>祝您用餐愉快</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <p class="instruction" id="instruction">奶茶、果茶、咖啡</p>
+        <div class="button-row">
+          <button class="button button-secondary" id="back" type="button" hidden>换个品牌</button>
+          <button class="button button-secondary" id="retry" type="button" hidden>再抽一次</button>
+          <button class="button button-primary" id="primary" type="button">
+            <span class="draw-icon" aria-hidden="true">✦</span><span id="primary-text">抽品牌</span>
+          </button>
+        </div>
+        <p class="data-source">品牌参考菜单，实际在售以门店为准。</p>
+      </div>
+    </section>
+    <p class="sr-only" id="announcement" role="status"></p>
+  </main>
+</body>
+</html>
